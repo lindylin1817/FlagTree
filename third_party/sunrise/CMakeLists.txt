@@ -3,7 +3,13 @@ add_compile_options("-Wno-error=deprecated-declarations")
 
 option(EDITABLE_MODE "Build in developer (editable) mode" OFF)
 
-set(SUNRISE_PLUGIN_DIR "${Python3_SITELIB}/triton/_C")
+if(FLAGTREE_PLUGIN)
+  set(SUNRISE_PLUGIN_DIR "${Python3_SITELIB}/triton/_C")
+elseif(EDITABLE_MODE)
+  set(SUNRISE_PLUGIN_DIR "${CMAKE_CURRENT_SOURCE_DIR}/python/triton/_C")
+else()
+  set(SUNRISE_PLUGIN_DIR "${Python3_SITELIB}/triton/_C")
+endif()
 
 if(TRITON_BUILD_PYTHON_MODULE)
   if(FLAGTREE_PLUGIN)
