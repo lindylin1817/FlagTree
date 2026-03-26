@@ -717,7 +717,11 @@ if helper.flagtree_backend == "xpu":
     package_data_tools += ["compile_xpu.h", "compile_xpu.c"]
 
 if helper.flagtree_backend == "sunrise":
-    package_data = {"": ["*TritonPlugin.so"]}
+    package_data= {
+    "": ["*TritonPlugin.so"]
+    }
+else:
+    package_data={}
 
 #  package_data = {
 #       "triton/tools/extra": sum((b.tools_package_data for b in backends), []),
