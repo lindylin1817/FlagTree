@@ -653,8 +653,6 @@ def get_package_dirs():
             # `triton.tools.extra`.
             for x in os.listdir(backend.tools_dir):
                 yield (f"triton.tools.extra.{x}", os.path.join(backend.tools_dir, x))
-        
-        
 
     if check_env_flag("TRITON_BUILD_PROTON", "ON"):  # Default ON
         yield ("triton.profiler", "third_party/proton/proton")
@@ -719,16 +717,13 @@ if helper.flagtree_backend == "xpu":
     package_data_tools += ["compile_xpu.h", "compile_xpu.c"]
 
 if helper.flagtree_backend == "sunrise":
-    package_data= {
-    "": ["*TritonPlugin.so"]
-    }
+    package_data = {"": ["*TritonPlugin.so"]}
 
 #  package_data = {
 #       "triton/tools/extra": sum((b.tools_package_data for b in backends), []),
 #  **{f"triton/backends/{b.name}": b.package_data
 #  for b in backends}, "triton/language/extra": sum((b.language_package_data for b in backends), [])
 # }
-
 
 
 def add_link_to_proton():

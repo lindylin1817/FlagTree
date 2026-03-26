@@ -25,7 +25,7 @@ set_llvm_env = lambda path: set_env(
 
 def yield_backend_dirs():
     if flagtree_backend and flagtree_backend == "sunrise":
-        return ('triton', f'./python/triton')
+        return ('triton', './python/triton')
     return None
 
 
@@ -293,7 +293,8 @@ def handle_flagtree_backend():
         print(f"\033[1;32m[INFO] FlagtreeBackend is {configs.flagtree_backend}\033[0m")
         configs.extend_backends.append(configs.flagtree_backend)
         if "editable_wheel" in sys.argv and configs.flagtree_backend not in configs.plugin_backends:
-            ext_sourcedir = os.path.abspath(f"./third_party/{configs.flagtree_backend}/python/{configs.ext_sourcedir}") + "/"
+            ext_sourcedir = os.path.abspath(
+                f"./third_party/{configs.flagtree_backend}/python/{configs.ext_sourcedir}") + "/"
 
 
 def handle_plugin_backend(editable):
@@ -310,10 +311,9 @@ def handle_plugin_backend(editable):
                 os.makedirs(dst_build_plugin_dir)
             dst_build_plugin_path = dst_build_plugin_dir / flagtree_plugin_so
             shutil.copy(src_build_plugin_path, dst_build_plugin_path)
-            dst_build_plugin_path = Path(
-                __file__).resolve().parent.parent.parent / "python" / "triton" / "_C"
+            dst_build_plugin_path = Path(__file__).resolve().parent.parent.parent / "python" / "triton" / "_C"
             shutil.copy(src_build_plugin_path, dst_build_plugin_path)
-            
+
         src_install_plugin_path = flagtree_backend_dir / flagtree_plugin_so
         if flagtree_backend in ("mthreads", "sunrise"):
             dst_install_plugin_dir = Path(
